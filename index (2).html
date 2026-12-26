@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>MAT118 - امتحانات الاختيار من متعدد</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:#eef3fb;color:#0f172a;
+  font-size:17px;line-height:1.55;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 120px}
+header{background:linear-gradient(135deg,#2563eb,#3b82f6 55%,#60a5fa);color:#fff;padding:18px 16px 16px}
+header .in{max-width:720px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px;font-weight:800;letter-spacing:0}
+header p{margin:0;font-size:13.5px;opacity:.92}
+.tabs{display:flex;gap:8px;margin:14px 0 4px}
+.tabs button{
+  flex:1;padding:11px 6px;border:2px solid #c7d8f5;background:#fff;color:#1e3a8a;
+  border-radius:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer
+}
+.tabs button.on{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.28)}
+.tabs button small{display:block;font-weight:600;font-size:11.5px;opacity:.75;margin-top:2px}
+.bar{height:8px;background:#dbe6f7;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);width:0;transition:width .25s;border-radius:99px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:#475569;font-weight:700;margin-bottom:12px}
+.card{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 3px 14px rgba(15,23,42,.07)}
+.qtext{font-size:18px;font-weight:600;line-height:1.5;margin:0 0 16px;direction:ltr;text-align:left}
+.qnum{display:inline-block;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:13px;
+  padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;direction:ltr;
+  background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:13px 13px;
+  margin-bottom:10px;font-size:16px;line-height:1.45;font-family:inherit;color:#0f172a;cursor:pointer
+}
+.opt:active{transform:scale(.995)}
+.opt .k{
+  flex:0 0 30px;height:30px;border-radius:9px;background:#e2e8f0;color:#334155;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px
+}
+.opt.sel{border-color:#2563eb;background:#eff6ff}
+.opt.sel .k{background:#2563eb;color:#fff}
+.nav{display:flex;gap:10px;margin-top:6px}
+.nav button{
+  flex:1;padding:15px 10px;border-radius:15px;border:none;font-size:16.5px;font-weight:800;
+  font-family:inherit;cursor:pointer
+}
+#prev{background:#e2e8f0;color:#334155}
+#next{background:#2563eb;color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.3)}
+#next.go{background:#16a34a;box-shadow:0 8px 18px rgba(22,163,74,.3)}
+button:disabled{opacity:.45;box-shadow:none}
+.score{text-align:center;padding:22px 14px 18px}
+.score .big{font-size:46px;font-weight:900;line-height:1;letter-spacing:-1px}
+.score .big span{font-size:22px;font-weight:700;color:#64748b}
+.score .pct{margin-top:8px;font-size:16px;font-weight:800;color:#16a34a}
+.score .pct.mid{color:#d97706}
+.score .pct.low{color:#dc2626}
+.score .sub{margin-top:6px;font-size:14px;color:#475569;font-weight:600}
+.res{margin-top:14px}
+.res h2{font-size:16px;margin:0 0 10px;color:#0f172a}
+.item{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(15,23,42,.05);
+  border-right:6px solid #16a34a}
+.item.wrong{border-right-color:#dc2626}
+.item .top{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#dcfce7;color:#15803d}
+.item.wrong .tag{background:#fee2e2;color:#b91c1c}
+.topic{font-size:11px;color:#64748b;font-weight:700;background:#f1f5f9;padding:2px 8px;border-radius:99px}
+.item .qq{font-size:15px;font-weight:600;line-height:1.45;direction:ltr;text-align:left;margin:0 0 8px}
+.item .ln{font-size:14.5px;line-height:1.45;direction:ltr;text-align:left;margin:3px 0}
+.item .ln b{font-weight:800}
+.lbl{display:inline-block;font-size:11.5px;font-weight:800;color:#475569;margin-inline-end:6px;
+  direction:rtl;text-align:right}
+.ok-txt{color:#15803d;font-weight:700}
+.bad-txt{color:#b91c1c;font-weight:700}
+.again{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.again button{padding:16px;border-radius:16px;border:none;font-family:inherit;font-size:16.5px;font-weight:800;cursor:pointer}
+#reshuffle{background:#2563eb;color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.3)}
+#toplink{background:#fff;color:#1e3a8a;border:2px solid #c7d8f5}
+.foot{text-align:center;font-size:12px;color:#94a3b8;margin-top:22px;line-height:1.7}
+.hide{display:none!important}
+.ask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;
+  justify-content:center;padding:20px;z-index:50}
+.askbox{background:#fff;border-radius:20px;padding:20px;max-width:340px;width:100%;
+  box-shadow:0 20px 40px rgba(15,23,42,.3);text-align:center}
+.askbox p{margin:0 0 16px;font-size:16.5px;font-weight:700;line-height:1.5}
+.askbtns{display:flex;gap:10px}
+.askbtns button{flex:1;padding:14px;border:none;border-radius:14px;font-family:inherit;
+  font-size:16px;font-weight:800;cursor:pointer}
+#askyes{background:#2563eb;color:#fff}
+#askno{background:#e2e8f0;color:#334155}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>MAT118 - امتحانات الاختيار من متعدد</h1>
+  <p>116 سؤال من بنك الأسئلة، مقسومين 3 امتحانات. الأسئلة والاختيارات بترتيب مختلف كل مرة.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+
+  <div id="examView">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="counter">سؤال 1 من 39</span><span id="answered">0 متجاوب</span></div>
+    <div class="card">
+      <div class="qnum" id="qnum">سؤال 1</div>
+      <p class="qtext" id="qtext"></p>
+      <div id="opts"></div>
+    </div>
+    <div class="nav">
+      <button id="prev" type="button">السابق</button>
+      <button id="next" type="button">التالي</button>
+    </div>
+  </div>
+
+  <div id="resultView" class="hide">
+    <div class="card score">
+      <div class="big" id="scoreBig">0<span> / 0</span></div>
+      <div class="pct" id="scorePct">0%</div>
+      <div class="sub" id="scoreSub"></div>
+    </div>
+    <div class="res"><h2>مراجعة كل الأسئلة</h2><div id="review"></div></div>
+    <div class="again">
+      <button id="reshuffle" type="button">بعتر الأسئلة والاختيارات وابدأ من جديد</button>
+      <button id="toplink" type="button">رجوع لأول سؤال في الامتحان ده</button>
+    </div>
+  </div>
+
+  <div id="ask" class="ask hide">
+    <div class="askbox">
+      <p id="asktext"></p>
+      <div class="askbtns">
+        <button id="askyes" type="button">أيوه</button>
+        <button id="askno" type="button">لا</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">النص الإنجليزي منقول حرفيًا من بنك أسئلة MAT118<br>الترتيب فقط بيتغير</div>
+</div>
+
+<script>
+const DATA = {"exams": [[{"t": "Topic 1 - The Process of Conducting Research", "q": "Understanding the purpose of research helps frame its significance. Which of the following is the primary purpose of conducting research?", "o": ["To validate existing personal opinions", "To gather and analyze research data", "To confirm and support existing theories", "To publish and disseminate research findings"], "a": 1}, {"t": "Topic 1 - The Process of Conducting Research", "q": "Understanding the steps of a process is essential for effective research. Which of the following is the first step in the research process?", "o": ["Collecting and organizing research data", "Identifying certain research problem", "Presenting findings and conclusions", "Reviewing existing academic literature"], "a": 1}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A researcher is planning a study and follows a specific cycle. The first step they take is identifying a research problem to study. Which of the following is the next step they should take in the research process?", "o": ["Collect the data", "Analyze the results", "Review the literature", "Report the findings"], "a": 2}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A research team is getting ready to start their project. They select the people they want to study and gather the information needed. Which of the following steps of the research process is being described?", "o": ["Reviewing the literature", "Identifying a problem", "Analyzing data", "Collecting data"], "a": 3}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A study focuses on a large number of people and uses math and statistics to find trends in the information. Which of the following research types is being used?", "o": ["Qualitative research", "Narrative research", "Quantitative research", "Ethnographic research"], "a": 2}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A student wants to start a study but is not sure if they can. They check to see if they have access to people and the time and tools to finish it. Which of the following criteria are they using to evaluate the study?", "o": ["Should the problem be studied?", "Can the problem be studied?", "Is the problem too broad?", "Does the problem fill a gap?"], "a": 1}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A researcher lists the groups of people who will benefit from reading the study, such as policy makers or teachers. Which of the following parts of the problem statement is this?", "o": ["The narrative hook", "The research problem", "The audience", "The justification"], "a": 2}, {"t": "Topic 2 - Identifying a Research Problem", "q": "Defining a clear research problem is critical to a successful study. Which of the following is less directly relevant when identifying a research problem?", "o": ["What issue or problem is being studied", "What data collection methods will be used", "What controversy led to the study", "What concern motivates the research"], "a": 1}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A researcher wants to study \"Distance Learning.\" They decide to focus on the \"lack of students in online classes\" as the specific issue that needs a solution. Which of the following terms describes the \"lack of students\"?", "o": ["The broad topic", "The research problem", "The purpose statement", "The research question"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "Understanding the components of a research paper is crucial for academic success. Which best defines a literature review?", "o": ["A detailed report describing data collection methods", "A written summary of scholarly sources on a topic", "A simple list of references used in research", "A summary of the researcher’s personal views"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "Understanding the significance of the research problem is critical in a literature review. Which of the following should be documented at the beginning of the study in a literature review for both quantitative and qualitative research?", "o": ["The specific methods of data collection", "A detailed review of statistical techniques", "The importance of the research problem", "A comparison of theoretical frameworks"], "a": 2}, {"t": "Topic 3 - Reviewing Literature", "q": "A researcher needs to find high-quality research papers for their project. They decide to use a professional online tool like ERIC or Google Scholar. Which of the following describes this step?", "o": ["Organizing the literature", "Locating the literature", "Writing the literature", "Evaluate the literature"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "A researcher gathers many studies and begins to take notes and write short summaries of the problem, questions, and results of each one. Which of the following is this action called?", "o": ["Abstracting", "Mapping", "Synthesizing", "Referencing"], "a": 0}, {"t": "Topic 3 - Reviewing Literature", "q": "A student is following the six steps of a literature review. They have just finished locating the papers they need. Which of the following is the next step they should take?", "o": ["Write the review.", "Identify key terms.", "Evaluate the literature.", "Synthesize the literature."], "a": 2}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Understanding the distinction between research questions and hypotheses is crucial in designing a study. Which of the following statements best describes the key difference between research questions and hypotheses?", "o": ["Research questions predict outcomes directly", "Hypotheses are testable,questions are broader", "Research questions are more detailed", "There is no difference between them"], "a": 1}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Variables in research play different roles in explaining study outcomes. Which of the following variables represents the outcome measured in a study?", "o": ["Independent variable", "Control variable", "Moderating variable", "Dependent variable"], "a": 3}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Hypotheses may differ depending on whether the direction of the relationship is specified. Which of the following hypotheses predicts the direction of the relationship between variables?", "o": ["Descriptive hypothesis", "Directional hypothesis", "Null hypothesis", "Non directional hypothesis"], "a": 1}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "When writing a quantitative purpose statement, researchers should include essential components of the study. Which of the following elements should appear in a quantitative purpose statement?", "o": ["References and literature review summary", "Variables, participants, and research site", "Discussion and interpretation of results", "Study limitations and recommendations"], "a": 1}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Research questions help guide the direction of a study. Which of the following research questions compares two groups?", "o": ["How frequently do nurses experience work stress?", "How does sleep quality relate to academic performance?", "How do male and female students differ in stress levels?", "What factors influence student motivation?"], "a": 2}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Researchers must clearly identify persons included in a study. Which component of a purpose statement refers to the group being studied?", "o": ["Variables", "Participants", "Research design", "Statistical method"], "a": 1}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Purpose statements help guide the research process. Which of the following words is commonly used in a purpose statement in quantitative research?", "o": ["Explore", "Discuss", "Describe", "Conclude"], "a": 2}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "During a study about student stress, the participants provide new information that changes the researcher's focus. The researcher then updates the study questions to fit this new information. Which of the following characteristics of qualitative research allows for this change?", "o": ["Fixed design", "Emerging process", "Predictive nature", "Closed-ended approach"], "a": 1}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher has a central question: \"What does it mean to be a successful medical student?\" They then write a smaller question: \"What specific tasks do successful students do daily?\" Which of the following terms best describes this smaller question?", "o": ["Issue subquestion", "Procedural subquestion", "Central question", "Quantitative question"], "a": 0}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher wants to follow the standard script for writing a qualitative purpose statement. Which of the following action words is most appropriate to include in this statement?", "o": ["Prove", "Relate", "Understand", "Measure"], "a": 2}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher writes: \"The purpose of this study is to describe classroom learning using the Internet for five students at Roosevelt High School.\" Which of the following are the \"participants\" in this study?", "o": ["Roosevelt High School", "Five students", "Classroom learning", "Using the Internet"], "a": 1}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Which is the first step in the process of quantitative data collection, as a systematic approach ensures accurate data collection?", "o": ["Obtaining all required permissions", "Determining appropriate study participants", "Administering the data collection process", "Selecting suitable data instruments"], "a": 1}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Scales of measurement define how data is categorized and analyzed. Which of the following is a characteristic of a \"nominal\" scale of measurement?", "o": ["It provides continuous response options", "It categorizes data without any order", "It allows ranking of data values", "It has equal intervals between units"], "a": 1}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Ethical considerations are fundamental in research. Which is the purpose of \"obtaining permissions\" in the data collection process?", "o": ["Ensuring participants are randomly selected", "Maintaining ethical standards and participant rights", "Collecting data without the awareness of participant", "Ensuring the study receives public funding"], "a": 1}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Sampling methods can impact the diversity and representation of a study. Which of the following is a potential problem with systematic sampling?", "o": ["It excludes random selection entirely", "It is difficult to implement in practice", "It may reduce sample size accuracy", "Adjacent names in a list are excluded"], "a": 3}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "A tool for measuring, observing, or documenting quantitative data is known as which of the following?", "o": ["Instrument", "Participant", "Validity", "Reliability"], "a": 0}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "Understanding measurement scales is fundamental in research design. Which scale type assigns numbers to represent different categories, such as \"Female\" and \"Male\"?", "o": ["Continuous measurement scale", "Ordinal measurement scale", "Categorical measurement scale", "Interval measurement scale"], "a": 2}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "Data scoring methods depend on the type of measurement used. Which kind of data would you score \"Strongly disagree\" as a \"1\"?", "o": ["Ordinal measurement data", "Categorical measurement data", "Continuous measurement data", "Nominal measurement data"], "a": 0}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "A researcher uses a specialized program to analyze survey data and generate statistical outputs. Which of the following is a statistical software example?", "o": ["Word", "PowerPoint", "SPSS", "Paint"], "a": 2}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "A student is assigning the number \"1\" for \"Yes\" and \"2\" for \"No\" to help organize their survey answers in a computer file. Which of the following terms best describes this action?", "o": ["Calculating the mean data", "Assigning numeric codes", "Choosing statistical program", "Summarizing the results"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Research reports are used in different formats depending on the purpose. Which of the following is considered a type of research report?", "o": ["Data collection sheet", "Journal article", "Raw dataset", "Survey questionnaire"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Journal articles follow a review process before publication. Which of the following best describes this process?", "o": ["Automatic acceptance after submission", "Evaluation by reviewers and editor decision", "Direct publication of received paper", "Approval done by the researcher themselves"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Front matter is an important part of research reports. Which of the following is included in the front matter?", "o": ["Discussion", "Abstract", "Results", "Methods"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Understanding the structure of research helps in clarity. Which of the following represents the correct order in a quantitative report?", "o": ["Results → Methods → Introduction", "Introduction → Methods → Results", "Methods → Introduction → Results", "Results → Introduction → Methods"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "A qualitative study explores participants’ experiences and organizes data into themes; which of the following best describes the findings section of the report?", "o": ["Presentation of raw numerical data", "Description and interpretation of data", "Report of data collection procedures", "Acknowledgement and funding sources"], "a": 1}], [{"t": "Topic 1 - The Process of Conducting Research", "q": "The research process is foundational to creating structured studies. Which of the following indicates the typical number of steps involved in the research process?", "o": ["Three organized research steps", "Five organized research steps", "Six organized research steps", "Seven organized research steps"], "a": 2}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A scientist wants to learn more about a specific health issue. They start by posing a question, then collecting information, and finally presenting an answer. Which of the following terms best describes this three-step process?", "o": ["Literature mapping", "Scientific research", "Entry of collected data", "Outcome evaluation"], "a": 1}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A student is looking for information on a topic. They decide to use books, journals, and electronic resources to see what is already known. Which of the following parts of the research process are they performing?", "o": ["Specifying a purpose", "Reviewing the literature", "Evaluating the research", "Analyzing the data"], "a": 1}, {"t": "Topic 1 - The Process of Conducting Research", "q": "After finishing a survey, a researcher puts the data into tables and draws pictures to show what they found. Which of the following best describes this action?", "o": ["Evaluating the quality of research", "Reviewing old published studies", "Identifying a research problem", "Analyzing and interpreting data"], "a": 3}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A researcher wants to get a detailed understanding of a specific issue by talking to a small number of people. Which of the following research types is best for this goal?", "o": ["Quantitative research", "Qualitative research", "Experimental research", "Survey research"], "a": 1}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A researcher decides to do a study because it will advance knowledge and give a voice to people who are usually ignored. Which of the following criteria are they using to justify the study?", "o": ["Can the study be finished on time?", "Should the problem be researched?", "Are there enough resources?", "Are the participants easy to access?"], "a": 1}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A well-defined research problem is critical for the success of any study. Which of the following is a characteristic of a good research problem?", "o": ["It is broad and general in focus", "It is solvable using existing theories", "It is focused and researchable", "It follows current research trends"], "a": 2}, {"t": "Topic 2 - Identifying a Research Problem", "q": "Different sections of a research paper serve specific purposes. In which section of a research paper is the research problem usually presented?", "o": ["Methodology section", "Literature review section", "Conclusion section", "Introduction section"], "a": 3}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A researcher includes statistical data or a provocative question at the beginning of their paper to make the reader pay attention. Which of the following terms describes this strategy?", "o": ["Research objective", "Narrative hook", "Deficiencies in evidence", "Logical flow"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "Literature reviews provide a foundation for research by connecting it to existing knowledge. Which of the following best describes the primary purpose of a literature review in research?", "o": ["To present new data collected in the study", "To summarize past and current research", "To validate the conclusions of the study", "To collect original data for analysis"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "A researcher finds an article where the original scientist describes the study they actually conducted. Which of the following source types is this?", "o": ["Primary source", "Secondary source", "Tertiary source", "Summary source"], "a": 0}, {"t": "Topic 3 - Reviewing Literature", "q": "A researcher is looking for information in a source where the ideas usually appear 10 or more years after they are first discovered. Which of the following is at the bottom of the quality pyramid?", "o": ["Journal articles", "Early-stage material", "The Summaries", "Conference papers"], "a": 2}, {"t": "Topic 3 - Reviewing Literature", "q": "A student reaches the end of their literature review. They summarize the main themes and write a sentence explaining why their new study is needed. Which of the following describes the final part of this section?", "o": ["The Narrative hook", "Rationale for the study", "Data collection procedure", "Research hypothesis"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "A student is looking for very new ideas that have just been presented at a meeting and are not yet in a book. According to the quality pyramid, which of the following sources does he check?", "o": ["Summaries", "Early-stage material", "Handbooks", "Encyclopedias"], "a": 1}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Research studies usually begin with a statement that clarifies the main focus of the investigation. Which of the following best describes a purpose statement in research?", "o": ["A summary describing previous studies related to the topic", "A statement explaining the overall direction of the study", "A detailed report presenting statistical results of the study", "A section explaining the limitations of the research"], "a": 1}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "A well-written purpose statement includes several elements. Which element identifies where the study will be conducted?", "o": ["Research site", "Participants", "Variables", "Hypothesis"], "a": 0}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Statistical testing often begins with a specific type of hypothesis. Which of the following hypotheses states that no difference exists between groups?", "o": ["Directional hypothesis", "Alternative hypothesis", "Research hypothesis", "Null hypothesis"], "a": 3}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "A study examines how different types of exercise affect sleep quality. Which of the following types of variables is \"types of exercise \"?", "o": ["Confounding variable", "Mediating variable", "Dependent variable", "Independent variable"], "a": 3}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Variables in research may be measured using different scales. Which of the following represents a continuous variable?", "o": ["Gender", "Blood pressure", "Marital status", "Education level"], "a": 1}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Certain variables may influence study results but cannot always be measured. Which of the following variables represents this situation?", "o": ["Confounding variable", "Control variable", "Dependent variable", "Continuous variable"], "a": 0}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A student is planning a study to understand the deep feelings of patients after they have major surgery. Which of the following is the main goal of this type of research?", "o": ["To test a specific theory", "To measure math variables", "To predict a final outcome", "To understand a phenomenon"], "a": 3}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A team is starting a qualitative project about the unique culture of a small town. They need to write one main overarching question to guide their work. Which of the following words is most appropriate to begin a central qualitative question?", "o": ["Why", "What", "Does", "Can"], "a": 1}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher is planning a study on how hospitals change their rules. They write a subquestion: \"What steps were taken to analyze the interview notes?\" Which of the following types of questions is this?", "o": ["Issue subquestion", "Procedural subquestion", "Central question", "Quantitative question"], "a": 1}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher is studying the \"process of negotiation\" between a hospital manager and their staff. Which of the following roles does the \"process of negotiation\" play in this study?", "o": ["Dependent variable", "Central phenomenon", "Confounding factor", "Hypothesis"], "a": 1}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher wants to answer the question: \"How many times did the event happen?\" Which of the following research types would most likely ask this question?", "o": ["Qualitative", "Quantitative", "Narrative", "Interpretive"], "a": 1}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "In order to make generalizations in study, samples are essential. Regarding a research sample, which of the following is true?", "o": ["It perfectly represents the entire population", "It includes only dependent variables", "It eliminates all sampling errors", "It is a subgroup used for generalization"], "a": 3}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "To ensure uniformity in research procedures, standardization is essential. Which of the following sums up standardization’s function in data collection?", "o": ["Customizing procedures for each participant", "Ensuring consistent administration and reducing bias", "Allowing flexible participant responses", "Selecting participants through random assignment"], "a": 1}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Selecting a sample from the population so all in the population have an equal chance of being selected, is known as which of the following?", "o": ["Simple Random sampling", "Systematic sampling", "Stratified sampling", "Multistage cluster sampling"], "a": 0}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "The researcher asks participants to identify other participants to become members of the sample. Which of the following represents this statement?", "o": ["Simple random", "Stratified sampling", "Snowball sampling", "Convenience sampling"], "a": 2}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "Data analysis is a critical step in the research process. Which of the following is the first step in the process of analyzing and interpreting quantitative data?", "o": ["Conducting the statistical data analysis", "Reporting the analyzed research results", "Preparing the collected data for analysis", "Interpreting the final research outcomes"], "a": 2}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "Proper preparation ensures accurate analysis of collected data. Which step should be included when preparing your data for analysis?", "o": ["Interpreting the final research results", "Assigning appropriate numeric codes", "Writing the research conclusions", "Reporting the analyzed results"], "a": 1}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "The researcher assigns numbers to participants’ responses such as strongly agree equals five and strongly disagree equals one. Which of the following best describes scoring data?", "o": ["Writing answers in paragraphs", "Ignoring participant responses", "Assigning numbers to responses", "Deleting incomplete responses"], "a": 2}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "A study uses sample data to make conclusions about a larger population. Which of the following is inferential statistics?", "o": ["Showing differences of groups", "Calculating simple averages", "Organizing data into tables", "Displaying charts and figures"], "a": 0}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "A researcher is moving their survey answers from paper forms into a computer file that looks like a spreadsheet. Which of the following steps in preparing data is being described?", "o": ["Reporting results", "Identifying a problem", "Inputting the data", "Making conclusions"], "a": 2}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Different audiences require different standards in research reporting. Which of the following audiences focuses mainly on clarity and brevity?", "o": ["Journal reviewers", "Faculty committees", "Policy makers", "Conference reviewers"], "a": 2}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Research reports for policymakers differ from academic reports. Which of the following is a key feature of reports for policymakers?", "o": ["Use of complex technical language", "Detailed statistical analysis only", "Clear and simple presentation of results", "Inclusion of lengthy literature reviews"], "a": 2}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Qualitative research reports may follow different approaches. Which of the following is considered a qualitative structure approach?", "o": ["Statistical approach", "Thematic approach", "Numerical approach", "Experimental approach"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Conference proposals are different from conference papers. Which of the following best describes a conference proposal?", "o": ["A full research report with results", "A brief plan to present research", "A dataset for analysis", "A published journal article"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "A student prepares a thesis proposal; which of the following sections is included in full thesis but not present in proposal?", "o": ["Methods", "Results", "Literature review", "Research questions"], "a": 1}], [{"t": "Topic 1 - The Process of Conducting Research", "q": "Quantitative research is characterized by its structured methods and measurable outcomes. Which of the following best describes a characteristic that is more commonly associated with qualitative research rather than quantitative research?", "o": ["Uses objective numerical measurement", "Relies on structured numerical data", "Explores meanings behind a phenomenon", "Applies surveys and controlled experiments"], "a": 2}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A teacher decided to perform a research paper to get a new idea to help their students learn better. Which of the following is the primary reason research is important in this case?", "o": ["To address gaps in knowledge", "To improve the practice", "To inform policy debates", "To replicate old studies"], "a": 1}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A lead investigator writes a statement that explains the major intent of their study and who the participants will be. Which of the following terms best describes this statement?", "o": ["Research problem", "Narrative hook", "Purpose statement", "Literature review"], "a": 2}, {"t": "Topic 1 - The Process of Conducting Research", "q": "A researcher is writing his final draft of a scientific paper. He must think about the audience and make sure it is written accurately. Which of the following represents this step?", "o": ["Collecting data from participants", "Reporting and evaluating research", "Narrowing the research question", "Obtaining permissions from IRB"], "a": 1}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A researcher is looking at the educational issues or concerns that make a study necessary. Which of the following terms best describes these concerns?", "o": ["Research topic", "Research purpose", "Research problem", "Research question"], "a": 2}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A student is writing a \"Statement of the Problem.\" They explain what is missing in what we already know from past studies. Which of the following terms describes this section?", "o": ["The topic", "Deficiencies in the evidence", "The audience", "Justification of importance"], "a": 1}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A systematic approach begins with recognizing the research problem. Which of the following is the first step in identifying a research problem?", "o": ["Reviewing existing academic literature", "Deciding the research methodology", "Determining the research questions", "Identifying the issue prompting the study"], "a": 3}, {"t": "Topic 2 - Identifying a Research Problem", "q": "The \"statement of the problem\" provides the context and significance of the study. Which of the following strategies is useful in writing a “statement of the problem” section?", "o": ["Reviewing detailed data collection tools", "Describing background and significance", "Presenting statistical analysis results", "Explaining methods and procedures"], "a": 1}, {"t": "Topic 2 - Identifying a Research Problem", "q": "A professor advises a student to write the five elements of a problem statement in a specific order to develop a clear flow of ideas. Which of the following is a recommended strategy for this section?", "o": ["Use one paragraph for each element", "Start with the purpose of the study", "Put the audience in the first sentence", "Avoid referencing the literature"], "a": 0}, {"t": "Topic 3 - Reviewing Literature", "q": "Researchers often rely on multiple sources to create their literature review. Which of the following is typically the main source for a literature review?", "o": ["The researcher’s own hypotheses", "Reports from private institutions", "Papers published in academic journals", "Personal experiences and case studies"], "a": 2}, {"t": "Topic 3 - Reviewing Literature", "q": "A student writes a review where they discuss important concepts and how they relate to each other, rather than just listing studies by date. Which of the following review types are they writing?", "o": ["Chronological review", "Thematic review", "Study-by-study review", "Listed bibliography"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "A student finds a perfect article title, but their library does not have it and they cannot download it from any website. Which of the following relevance checks failed?", "o": ["Problem relevance", "Accessibility relevance", "Topic relevance", "Individual relevance"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "A student reads a book that summarizes ideas from other researchers rather than reporting on a new experiment done by the author. Which of the following source types is the student reading?", "o": ["Primary source", "Secondary source", "Early-stage material", "Original research"], "a": 1}, {"t": "Topic 3 - Reviewing Literature", "q": "A student draws a map that groups different research papers into \"families\" based on their main ideas. Which of the following steps of the literature review are they performing?", "o": ["Locating the literature", "Identifying key terms", "Synthesizing the literature", "Writing the review"], "a": 2}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Predictions about relationships among variables are commonly used in quantitative research. Which of the following statements best defines a research hypothesis?", "o": ["A prediction about expected relationship between variables", "A description of the study population and research setting", "A summary of the theoretical framework used in the study", "A statement describing the limitations of the research"], "a": 0}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Research questions can be written to describe, compare, or relate variables. Which of the following research questions focuses on describing a single variable?", "o": ["A question predicting differences between two experimental groups", "A question examining relationships among multiple variables", "A question examining how frequently a behavior occurs", "A question comparing two groups on a specific outcome"], "a": 2}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Some variables help explain the mechanism through which relationships occur in research. Which of the following variables stands between independent and dependent variables?", "o": ["Mediating variable", "Control variable", "Continuous variable", "Categorical variable"], "a": 0}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Researchers classify variables based on how they are measured. Which of the following is an example of a categorical variable?", "o": ["Age measured in years", "Height measured in centimeters", "Gender classified into groups", "Weight measured in kilograms"], "a": 2}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Quantitative research focuses on measurable relationships. Which of the following best defines a variable?", "o": ["A measurable feature that can change among individuals", "A theoretical idea explaining the research topic clearly", "A systematic approach used for collecting research data", "A concise summary presenting the results of the study"], "a": 0}, {"t": "Topic 4 - Specifying a Purpose and Research Questions", "q": "Researchers often identify variables when designing a study. Which variable is usually placed first in a hypothesis statement?", "o": ["Dependent variable", "Independent variable", "Control variable", "Mediating variable"], "a": 1}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher is studying how five new doctors learn to work together as a team in a large hospital. Which of the following terms best describes the focus on \"learning to work together\"?", "o": ["Independent variable", "Central phenomenon", "Control factor", "Null hypothesis"], "a": 1}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher is writing the research questions for a new qualitative study that will use face-to-face interviews. Which of the following is a recommended guideline for writing these questions?", "o": ["Use a very large number of questions", "Use neutral and exploratory language", "Ensure questions are very narrow", "Frame questions to prove a cause"], "a": 1}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A student writes this research question: \"How did the nurses address their anger toward the hospital managers?\" The professor tells them this question is poorly written. Which of the following is the main problem with this question?", "o": ["It is too general", "It is too focused", "It is laden with assumptions", "It is too open-ended one"], "a": 2}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A professor reviews a student's research question: \"What is the process used by the committee to make decisions?\" Which of the following describes why this is a better question than \"What is going on here?\"", "o": ["It is more focused", "It is too general", "It is close ended", "It tests a theory"], "a": 0}, {"t": "Topic 5 - Qualitative Purpose and Research Questions", "q": "A researcher writes a subquestion: \"What events occurred during the revision of the school's plan?\" Which of the following is the main intent of this procedural subquestion?", "o": ["To divide the study into data collection steps", "To narrow the focus into a specific issue", "To test a relationship between variables", "To summarize the final results of the study"], "a": 0}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Sampling error reflects differences between the sample and the population. Which of the following best describes \"sampling error\"?", "o": ["The difference between sample and population", "The procedure used to select a random sample", "A mistake made during data collection", "The total number of participants selected"], "a": 0}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Ethical considerations are a cornerstone of responsible research. Which of the following is an ethical consideration during data collection?", "o": ["Allowing participation without informed consent", "Ignoring participant privacy for convenience", "Obtaining permissions before participation", "Publishing raw data without review"], "a": 2}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Accurate measurement depends on selecting the appropriate scale. Which is the key characteristic of \"ratio\" scales?", "o": ["They have a true zero point", "They categorize data into groups", "They have inequal intervals", "They rank data in a specific order"], "a": 0}, {"t": "Topic 6 - Collecting Quantitative Data", "q": "Assessment an individual’s ability to achieve a test determines which of the following?", "o": ["Performance measures", "Attitudinal measures", "Behavioral observations", "Factual information"], "a": 0}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "Researchers use tools like codebooks to organize and analyze data. Which of the following is the primary purpose of creating a codebook?", "o": ["Interpreting the final research results", "Assigning numeric codes to responses", "Preparing collected data for analysis", "Documenting data collection procedures"], "a": 1}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "Interpreting results is the final step in the research analysis process. Which of the following is a key component of interpreting the results of quantitative data?", "o": ["Applying advanced statistical tests", "Documenting data collection methods", "Drawing conclusions based on analysis", "Writing a research proposal"], "a": 2}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "A student chooses a statistical program based on how easy it is to use and whether it provides needed analysis tools. Which of the following is important when selecting software?", "o": ["Ease of use and available features", "Color of the software interface", "Number of installed fonts", "Internet browsing speed"], "a": 0}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "A researcher has just finished gathering math data for a study. They are now moving to the next step where they look at the numbers to find patterns and trends. Which of the following steps is the researcher performing?", "o": ["Identifying a problem", "Analyzing and interpreting data", "Reviewing the literature", "Reporting and evaluating research"], "a": 1}, {"t": "Topic 7 - Analyzing and Interpreting Quantitative Data", "q": "At the very end of a study, a researcher writes about potential problems, such as a sample size that was too small. Which of the following parts of the report is the researcher writing?", "o": ["Major results summary", "Future research suggestions", "Study limitations", "Final data preparation"], "a": 2}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Research proposals are written before conducting a study. Which of the following best describes a research proposal?", "o": ["A completed study with results", "A plan for future research procedures", "A summary of past research findings", "A report of analyzed data"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "The structure of a quantitative research report follows a standard format. Which of the following sections comes after the methods section?", "o": ["Introduction", "Results", "Abstract", "References"], "a": 1}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "A well-written research report should follow ethical practices. Which of the following represents ethical writing?", "o": ["Ignoring conflicting results", "Manipulating the data", "Reporting results honestly", "Excluding important findings"], "a": 2}, {"t": "Topic 8 - Reporting and Evaluating Research", "q": "Different research audiences have different expectations. Which of the following audiences focuses on relevance and practical application?", "o": ["Journal reviewers", "Practicing educators", "Faculty committees", "Conference reviewers"], "a": 1}]]};
+const LETTERS = ['A','B','C','D'];
+
+let examIdx = 0;
+let order = [];        // question indices in display order
+let optOrder = [];     // per display slot: array of original option indices
+let answers = [];      // per display slot: original option index or null
+let cur = 0;
+let finished = false;
+let pendingExam = null;
+
+function shuffle(a){
+  const x = a.slice();
+  for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=x[i];x[i]=x[j];x[j]=t;}
+  return x;
+}
+
+function startExam(idx){
+  examIdx = idx;
+  const qs = DATA.exams[idx];
+  order = shuffle(qs.map((_,i)=>i));
+  optOrder = order.map(qi => shuffle([0,1,2,3]));
+  answers = order.map(()=>null);
+  cur = 0; finished = false;
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('examView').classList.remove('hide');
+  renderTabs();
+  render();
+}
+
+function renderTabs(){
+  const t = document.getElementById('tabs');
+  t.innerHTML = '';
+  DATA.exams.forEach((e,i)=>{
+    const b = document.createElement('button');
+    b.type='button';
+    b.className = (i===examIdx?'on':'');
+    b.innerHTML = 'امتحان '+(i+1)+'<small>'+e.length+' سؤال</small>';
+    b.onclick = ()=>{
+      if(i===examIdx) return;
+      if(answers.some(a=>a!==null)){
+        pendingExam = i;
+        document.getElementById('asktext').textContent = 'تبدأ امتحان '+(i+1)+' من الأول؟ الإجابات اللي في امتحان '+(examIdx+1)+' هتتمسح.';
+        document.getElementById('ask').classList.remove('hide');
+      } else {
+        startExam(i);
+      }
+    };
+    t.appendChild(b);
+  });
+}
+
+function q(){ return DATA.exams[examIdx][order[cur]]; }
+
+function render(){
+  const qs = DATA.exams[examIdx];
+  const item = q();
+  const total = order.length;
+  document.getElementById('qnum').textContent = 'سؤال '+(cur+1)+' من '+total;
+  document.getElementById('qtext').textContent = item.q;
+  document.getElementById('counter').textContent = 'سؤال '+(cur+1)+' من '+total;
+  document.getElementById('answered').textContent = answers.filter(a=>a!==null).length+' متجاوب';
+  document.getElementById('prog').style.width = ((cur+1)/total*100)+'%';
+
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  optOrder[cur].forEach((origPos, slot)=>{
+    const b = document.createElement('button');
+    b.type='button';
+    b.className = 'opt' + (answers[cur]===origPos?' sel':'');
+    b.dir = 'ltr';
+    const k = document.createElement('span'); k.className='k'; k.textContent = LETTERS[slot];
+    const s = document.createElement('span'); s.textContent = item.o[origPos];
+    b.appendChild(k); b.appendChild(s);
+    b.onclick = ()=>{ answers[cur] = origPos; render(); };
+    box.appendChild(b);
+  });
+
+  document.getElementById('prev').disabled = (cur===0);
+  const nb = document.getElementById('next');
+  if(cur === total-1){
+    nb.textContent = 'صحّح الامتحان';
+    nb.classList.add('go');
+  } else {
+    nb.textContent = 'التالي';
+    nb.classList.remove('go');
+  }
+}
+
+function submit(){
+  finished = true;
+  const qs = DATA.exams[examIdx];
+  let right = 0;
+  const rows = order.map((qi, slot)=>{
+    const item = qs[qi];
+    const pick = answers[slot];
+    const ok = (pick === item.a);
+    if(ok) right++;
+    return {item, pick, ok, slot};
+  });
+
+  const total = order.length;
+  const pct = Math.round(right/total*100);
+  document.getElementById('scoreBig').innerHTML = right+'<span> / '+total+'</span>';
+  const p = document.getElementById('scorePct');
+  p.textContent = pct+'%';
+  p.className = 'pct' + (pct>=80?'':(pct>=60?' mid':' low'));
+  const wrong = total-right;
+  const unanswered = answers.filter(a=>a===null).length;
+  document.getElementById('scoreSub').textContent =
+    wrong===0 ? 'كل الأسئلة صح. جامد.' :
+    (wrong+' غلط'+(unanswered? ' ('+unanswered+' منهم متروك بدون إجابة)' : ''));
+
+  const rev = document.getElementById('review');
+  rev.innerHTML = '';
+  rows.forEach(r=>{
+    const d = document.createElement('div');
+    d.className = 'item' + (r.ok?'':' wrong');
+    const top = document.createElement('div'); top.className='top';
+    const tag = document.createElement('span'); tag.className='tag'; tag.textContent = (r.ok?'✓ صح':'✗ غلط');
+    const n = document.createElement('span'); n.className='topic'; n.textContent = 'سؤال '+(r.slot+1);
+    const tp = document.createElement('span'); tp.className='topic'; tp.textContent = r.item.t;
+    top.appendChild(tag); top.appendChild(n); top.appendChild(tp);
+    d.appendChild(top);
+
+    const qq = document.createElement('p'); qq.className='qq'; qq.textContent = r.item.q;
+    d.appendChild(qq);
+
+    if(!r.ok){
+      const l1 = document.createElement('div'); l1.className='ln';
+      const b1 = document.createElement('b'); b1.textContent='إجابتك: ';
+      const s1 = document.createElement('span'); s1.className='bad-txt';
+      s1.textContent = (r.pick===null ? 'متروك بدون إجابة' : r.item.o[r.pick]);
+      l1.appendChild(b1); l1.appendChild(s1); d.appendChild(l1);
+    }
+    const l2 = document.createElement('div'); l2.className='ln';
+    const b2 = document.createElement('b'); b2.textContent='الصح: ';
+    const s2 = document.createElement('span'); s2.className='ok-txt'; s2.textContent = r.item.o[r.item.a];
+    l2.appendChild(b2); l2.appendChild(s2); d.appendChild(l2);
+
+    rev.appendChild(d);
+  });
+
+  document.getElementById('examView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  window.scrollTo(0,0);
+}
+
+document.getElementById('askyes').onclick = ()=>{
+  document.getElementById('ask').classList.add('hide');
+  if(pendingExam!==null){ const i = pendingExam; pendingExam = null; startExam(i); }
+};
+document.getElementById('askno').onclick = ()=>{
+  document.getElementById('ask').classList.add('hide'); pendingExam = null;
+};
+
+document.getElementById('prev').onclick = ()=>{ if(cur>0){cur--;render();} };
+document.getElementById('next').onclick = ()=>{
+  if(cur === order.length-1){ submit(); }
+  else { cur++; render(); }
+};
+document.getElementById('reshuffle').onclick = ()=>{ startExam(examIdx); window.scrollTo(0,0); };
+document.getElementById('toplink').onclick = ()=>{ cur=0; finished=false;
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('examView').classList.remove('hide'); render(); window.scrollTo(0,0); };
+
+startExam(0);
+</script>
+</body>
+</html>
